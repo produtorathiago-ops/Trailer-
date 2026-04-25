@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>INZ PRODUTORA Trailer's</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1b2a;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #e63946;
+    }
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #e63946;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #e63946;
+      border-radius: 10px;
+    }
+    iframe {
+      width: 100%;
+      max-width: 400px;
+      height: 220px;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+    .pix {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>  <h1>INZ PRODUTORA Trailer's</h1>  <input type="text" id="filme" placeholder="Digite um filme...">
+  <br>
+  <button onclick="buscarFilmes()">Buscar</button>  <div id="resultados"></div>  <div class="pix">
+    💡 Ajude o app a crescer!<br>
+    Pix: thiagofirminodeandrade@gmail.com
+  </div>  <script>
+    const API_KEY = "SUA_CHAVE_TMDB"; // Coloque sua chave do TMDB
+
+    async function buscarFilmes() {
+      const nome = document.getElementById('filme').value;
+      const urlBusca = `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${nome}`;
+
+      const resposta = await fetch(urlBusca);
+      const dados = await resposta.json();
+
+      if (!dados.results.length) {
+        document.getElementById('resultados').innerHTML = "Nenhum filme encontrado.";
+        return;
+      }
+
+      const filmeBase = dados.results[0];
+
+      const urlSimilares = `https://api.themoviedb.org/3/movie/${filmeBase.id}/similar?api_key=${API_KEY}&language=pt-BR`;
+      const respostaSimilares = await fetch(urlSimilares);
+      const dadosSimilares = await respostaSimilares.json();
+
+      let html = "";
+
+      const filmes = dadosSimilares.results.slice(0, 2);
+
+      for (let filme of filmes) {
+        const urlVideo = `https
